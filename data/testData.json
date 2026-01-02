@@ -1,0 +1,65 @@
+[
+  {
+    "testId": "T001",
+    "section": "Listening",
+    "questions": [
+      {
+        "id": "L001",
+        "question": "Écoutez l'audio: Où la personne prend-elle son petit-déjeuner?",
+        "audioText": "La personne prend son petit-déjeuner au café. Elle commande un croissant et un café, puis lit le journal.",
+        "options": ["À la maison", "Au travail", "Au café", "À l'école"],
+        "correct": "Au café"
+      },
+      {
+        "id": "L002",
+        "question": "Écoutez l'audio: Quelle boisson préfère la personne?",
+        "audioText": "Elle préfère le thé le matin, et parfois un jus d'orange le weekend.",
+        "options": ["Le café", "Le thé", "Le jus d'orange", "L'eau"],
+        "correct": "Le thé"
+      }
+    ]
+  },
+  {
+    "testId": "T002",
+    "section": "Reading",
+    "questions": [
+      {
+        "id": "R001",
+        "passage": "Marie habite à Lyon. Elle prend le tram tous les matins pour aller au travail. Le weekend, elle visite des musées et aime faire de longues promenades le long de la Saône.",
+        "question": "Où habite Marie?",
+        "options": ["Paris", "Lyon", "Marseille", "Bordeaux"],
+        "correct": "Lyon"
+      },
+      {
+        "id": "R002",
+        "passage": "Marie habite à Lyon. Elle prend le tram tous les matins pour aller au travail. Le weekend, elle visite des musées et aime faire de longues promenades le long de la Saône.",
+        "question": "Que fait Marie le weekend?",
+        "options": [
+          "Elle travaille",
+          "Elle visite des musées",
+          "Elle prend le tram",
+          "Elle va nager"
+        ],
+        "correct": "Elle visite des musées"
+      }
+    ]
+  },
+  {
+    "testId": "T003",
+    "section": "Speaking",
+    "questions": [
+      {
+        "id": "S001",
+        "question": "Prononcez la phrase: 'Je travaille tous les jours de la semaine.' (Enregistrez votre réponse)",
+        "hint": "Concentrez-vous sur l'intonation et la liaison entre 'tous' et 'les'",
+        "type": "pronunciation"
+      },
+      {
+        "id": "S002",
+        "question": "Décrivez en 45-60 secondes vos vacances idéales.",
+        "hint": "Faites attention à la fluidité et à la richesse du vocabulaire.",
+        "type": "free_speech"
+      }
+    ]
+  }
+]

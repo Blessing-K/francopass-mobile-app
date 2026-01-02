@@ -1,0 +1,8 @@
+{
+  "theme": "Health",
+  "words": [
+    { "fr": "médecin", "en": "doctor", "learned": false },
+    { "fr": "hôpital", "en": "hospital", "learned": false },
+    { "fr": "infirmier", "en": "nurse", "learned": false }
+  ]
+}

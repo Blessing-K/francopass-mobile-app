@@ -1,0 +1,18 @@
+[
+  {
+    "videoId": "VID001",
+    "title": "Tips for DELF B2 Speaking",
+    "instructor": "Prof. Durand",
+    "url": "https://www.youtube.com/watch?v=iuobB2Utcgc",
+    "duration": "10:45",
+    "level": "B2"
+  },
+  {
+    "videoId": "VID002",
+    "title": "Short Pronunciation Practice",
+    "instructor": "Mme. Leblanc",
+    "url": "https://www.youtube.com/shorts/5MMcahfcp_0",
+    "duration": "05:12",
+    "level": "A2"
+  }
+]
