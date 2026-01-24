@@ -23,7 +23,7 @@ const PORT = process.env.PORT || 3000;
 
 if (!MONGO_URI) {
   console.warn(
-    "MONGO_URI not set in environment. Check backend/.env or project root .env"
+    "MONGO_URI not set in environment. Check backend/.env or project root .env",
   );
 } else {
   // Connect to mongodb
@@ -48,7 +48,7 @@ const userSchema = new mongoose.Schema(
     subscription: { type: String, default: "free" },
     name: { type: String },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 const User = mongoose.model("User", userSchema);
@@ -65,7 +65,7 @@ app.use((req, res, next) => {
       req.method,
       req.path,
       "from",
-      req.headers.origin || req.ip
+      req.headers.origin || req.ip,
     );
   } catch (_e) {
     // ignore logging errors
@@ -73,11 +73,21 @@ app.use((req, res, next) => {
   next();
 });
 
+// Health check endpoint (for Render uptime & demo warm-up)
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    ok: true,
+    service: "francopass-mobile-backend",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
+});
+
 function createToken(user) {
   return jwt.sign(
     { id: user._id.toString(), username: user.username },
     JWT_SECRET,
-    { expiresIn: "30d" }
+    { expiresIn: "30d" },
   );
 }
 
@@ -315,7 +325,7 @@ app.post("/user/progress", requireAuth, async (req, res) => {
       if (currentTests >= minTests && currentAvg >= minScore) {
         // Only update if it's a higher level (don't downgrade)
         const currentLevelIndex = levelProgression.findIndex(
-          (l) => u.level && u.level.includes(l.level)
+          (l) => u.level && u.level.includes(l.level),
         );
         if (currentLevelIndex === -1 || i > currentLevelIndex) {
           const oldLevel = u.level;
@@ -425,7 +435,7 @@ const server = app.listen(PORT, () => {
 server.on("error", (err) => {
   if (err && err.code === "EADDRINUSE") {
     console.error(
-      `Port ${PORT} already in use. Either set a different PORT or stop the process using it.`
+      `Port ${PORT} already in use. Either set a different PORT or stop the process using it.`,
     );
   } else {
     console.error("Server error:", err);
