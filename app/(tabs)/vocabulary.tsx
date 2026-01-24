@@ -43,7 +43,7 @@ export default function VocabularyScreen() {
           const parsedWords = JSON.parse(stored);
           setWords(parsedWords);
           const alreadyLearned = parsedWords.filter(
-            (w: WordItem) => w.learned
+            (w: WordItem) => w.learned,
           ).length;
           setInitialLearnedCount(alreadyLearned);
         } else {
@@ -66,7 +66,7 @@ export default function VocabularyScreen() {
 
   const toggleLearned = async (index: number) => {
     const updatedWords = words.map((w, i) =>
-      i === index ? { ...w, learned: !w.learned } : w
+      i === index ? { ...w, learned: !w.learned } : w,
     );
     setWords(updatedWords);
 
@@ -125,7 +125,7 @@ export default function VocabularyScreen() {
       if (newlyLearnedCount <= 0) {
         Alert.alert(
           "No Progress",
-          "Please mark at least one NEW word as learned!"
+          "Please mark at least one NEW word as learned!",
         );
         setSaving(false);
         return;
@@ -173,7 +173,7 @@ export default function VocabularyScreen() {
         "Progress Saved! 🎉",
         `You've marked ${newlyLearnedCount} new word${
           newlyLearnedCount !== 1 ? "s" : ""
-        } as learned.`
+        } as learned.`,
       );
 
       // Don't reset words - keep the current state with custom words and learned status

@@ -58,7 +58,10 @@ export default function ProfileScreen() {
     } catch (err: any) {
       console.warn("Profile fetch error", err);
       if (err?.name === "AbortError") {
-        Alert.alert("Network timeout", "Profile took too long to load. Please try again.");
+        Alert.alert(
+          "Network timeout",
+          "Profile took too long to load. Please try again.",
+        );
       } else {
         Alert.alert("Error", "Unable to load profile information");
       }
@@ -81,7 +84,7 @@ export default function ProfileScreen() {
         setLastFetchTime(now);
         fetchProfile();
       }
-    }, [token, loading, fetchProfile, lastFetchTime])
+    }, [token, loading, fetchProfile, lastFetchTime]),
   );
 
   const onLogout = async () => {

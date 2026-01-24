@@ -517,7 +517,11 @@ export default function PracticeScreen() {
                       question.audioText || question.question,
                     )
                   }
-                  style={{ marginBottom: 8, borderColor: Colors.purple, borderWidth: 2 }}
+                  style={{
+                    marginBottom: 8,
+                    borderColor: Colors.purple,
+                    borderWidth: 2,
+                  }}
                   labelStyle={{ color: Colors.purple, fontWeight: "700" }}
                 >
                   {playingId === question.id ? "Playing…" : "Écouter"}

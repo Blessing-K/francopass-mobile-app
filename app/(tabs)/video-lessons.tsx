@@ -29,7 +29,7 @@ export default function VideoLessonsScreen() {
       } else {
         Alert.alert(
           "Cannot open URL",
-          "This URL cannot be opened on your device."
+          "This URL cannot be opened on your device.",
         );
       }
     } catch (error) {

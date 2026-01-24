@@ -122,8 +122,8 @@ export default function AIFeedbackScreen() {
           <>
             <Text style={commonStyles.title}>AI Feedback</Text>
             <Text style={commonStyles.text}>
-              Record yourself speaking French and get instant AI-powered feedback on
-              your pronunciation, fluency, and grammar.
+              Record yourself speaking French and get instant AI-powered
+              feedback on your pronunciation, fluency, and grammar.
             </Text>
           </>
         )}
