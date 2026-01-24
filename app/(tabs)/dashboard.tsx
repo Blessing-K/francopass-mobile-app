@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { Button, Card } from "react-native-paper";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -36,91 +36,101 @@ export default function DashboardScreen() {
   const userLevel = profile?.level || "—";
 
   return (
-    <SafeAreaView style={commonStyles.container}>
-      <View style={styles.header}>
-        <Text style={styles.welcomeText}>Welcome Back</Text>
-        <Text style={styles.usernameText}>
-          {profile?.name || profile?.username || "User"}
-        </Text>
-      </View>
-
-      {/* Summary Card with Stats */}
-      <Card style={[styles.card, styles.summaryCard]}>
-        <Card.Content>
-          <Text style={styles.cardTitle}>Your Progress Summary</Text>
-          <Text style={styles.levelBadge}>{userLevel}</Text>
-          <View style={styles.statsGrid}>
-            <View style={styles.statItem}>
-              <Text style={styles.statValue}>{testsTaken}</Text>
-              <Text style={styles.statLabel}>Tests</Text>
-            </View>
-            <View style={styles.statDivider} />
-            <View style={styles.statItem}>
-              <Text style={styles.statValue}>{avgScore}%</Text>
-              <Text style={styles.statLabel}>Avg Score</Text>
-            </View>
-            <View style={styles.statDivider} />
-            <View style={styles.statItem}>
-              <Text style={styles.statValue}>{vocabLearned}</Text>
-              <Text style={styles.statLabel}>Vocab</Text>
-            </View>
-          </View>
-        </Card.Content>
-      </Card>
-
-      {/* Today's Challenge / Quick Start */}
-      <Card style={styles.card}>
-        <Card.Content>
-          <Text style={styles.cardTitle}>Today&apos;s Challenge</Text>
-          <Text style={styles.challengeText}>
-            Keep your streak going! Complete a practice test or learn new
-            vocabulary.
+    <SafeAreaView style={[commonStyles.container, { padding: 0 }]}>
+      <ScrollView
+        scrollEnabled={true}
+        contentContainerStyle={{
+          paddingHorizontal: 20,
+          paddingTop: 20,
+          paddingBottom: 40,
+        }}
+        showsVerticalScrollIndicator={true}
+      >
+        <View style={styles.header}>
+          <Text style={styles.welcomeText}>Welcome Back</Text>
+          <Text style={styles.usernameText}>
+            {profile?.name || profile?.username || "User"}
           </Text>
-          <View style={styles.actionsRow}>
-            <Button
-              mode="contained"
-              onPress={() => router.push("/(tabs)/practice")}
-              style={styles.primaryButton}
-              labelStyle={styles.primaryButtonLabel}
-            >
-              Start Practice
-            </Button>
-            <Button
-              mode="outlined"
-              onPress={() => router.push("/(tabs)/vocabulary")}
-              style={styles.secondaryButton}
-              labelStyle={styles.secondaryButtonLabel}
-            >
-              Learn Vocab
-            </Button>
-          </View>
-        </Card.Content>
-      </Card>
+        </View>
 
-      {/* Quick Links */}
-      <Card style={styles.card}>
-        <Card.Content>
-          <Text style={styles.cardTitle}>Quick Links</Text>
-          <View style={styles.quickLinksRow}>
-            <Button
-              mode="text"
-              onPress={() => router.push("/(tabs)/video-lessons")}
-              style={styles.linkButton}
-              labelStyle={styles.linkButtonLabel}
-            >
-              📹 Video Lessons
-            </Button>
-            <Button
-              mode="text"
-              onPress={() => router.push("/(tabs)/ai-feedback")}
-              style={styles.linkButton}
-              labelStyle={styles.linkButtonLabel}
-            >
-              🎤 AI Feedback
-            </Button>
-          </View>
-        </Card.Content>
-      </Card>
+        {/* Summary Card with Stats */}
+        <Card style={[styles.card, styles.summaryCard]}>
+          <Card.Content>
+            <Text style={styles.cardTitle}>Your Progress Summary</Text>
+            <Text style={styles.levelBadge}>{userLevel}</Text>
+            <View style={styles.statsGrid}>
+              <View style={styles.statItem}>
+                <Text style={styles.statValue}>{testsTaken}</Text>
+                <Text style={styles.statLabel}>Tests</Text>
+              </View>
+              <View style={styles.statDivider} />
+              <View style={styles.statItem}>
+                <Text style={styles.statValue}>{avgScore}%</Text>
+                <Text style={styles.statLabel}>Avg Score</Text>
+              </View>
+              <View style={styles.statDivider} />
+              <View style={styles.statItem}>
+                <Text style={styles.statValue}>{vocabLearned}</Text>
+                <Text style={styles.statLabel}>Vocab</Text>
+              </View>
+            </View>
+          </Card.Content>
+        </Card>
+
+        {/* Today's Challenge / Quick Start */}
+        <Card style={styles.card}>
+          <Card.Content>
+            <Text style={styles.cardTitle}>Today&apos;s Challenge</Text>
+            <Text style={styles.challengeText}>
+              Keep your streak going! Complete a practice test or learn new
+              vocabulary.
+            </Text>
+            <View style={styles.actionsRow}>
+              <Button
+                mode="contained"
+                onPress={() => router.push("/(tabs)/practice")}
+                style={styles.primaryButton}
+                labelStyle={styles.primaryButtonLabel}
+              >
+                Start Practice
+              </Button>
+              <Button
+                mode="outlined"
+                onPress={() => router.push("/(tabs)/vocabulary")}
+                style={styles.secondaryButton}
+                labelStyle={styles.secondaryButtonLabel}
+              >
+                Learn Vocab
+              </Button>
+            </View>
+          </Card.Content>
+        </Card>
+
+        {/* Quick Links */}
+        <Card style={styles.card}>
+          <Card.Content>
+            <Text style={styles.cardTitle}>Quick Links</Text>
+            <View style={styles.quickLinksRow}>
+              <Button
+                mode="text"
+                onPress={() => router.push("/(tabs)/video-lessons")}
+                style={styles.linkButton}
+                labelStyle={styles.linkButtonLabel}
+              >
+                📹 Video Lessons
+              </Button>
+              <Button
+                mode="text"
+                onPress={() => router.push("/(tabs)/ai-feedback")}
+                style={styles.linkButton}
+                labelStyle={styles.linkButtonLabel}
+              >
+                🎤 AI Feedback
+              </Button>
+            </View>
+          </Card.Content>
+        </Card>
+      </ScrollView>
     </SafeAreaView>
   );
 }

@@ -37,7 +37,7 @@ export default function AIFeedbackScreen() {
 
       const recording = new Audio.Recording();
       await recording.prepareToRecordAsync(
-        Audio.RecordingOptionsPresets.HIGH_QUALITY
+        Audio.RecordingOptionsPresets.HIGH_QUALITY,
       );
       await recording.startAsync();
 
@@ -118,90 +118,96 @@ export default function AIFeedbackScreen() {
   return (
     <SafeAreaView style={commonStyles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <Text style={commonStyles.title}>AI Feedback</Text>
-        <Text style={commonStyles.text}>
-          Record yourself speaking French and get instant AI-powered feedback on
-          your pronunciation, fluency, and grammar.
-        </Text>
+        {!feedback && (
+          <>
+            <Text style={commonStyles.title}>AI Feedback</Text>
+            <Text style={commonStyles.text}>
+              Record yourself speaking French and get instant AI-powered feedback on
+              your pronunciation, fluency, and grammar.
+            </Text>
+          </>
+        )}
 
-        <Card style={styles.card}>
-          <Card.Content>
-            {!recordingUri && !isRecording && (
-              <Button
-                mode="contained"
-                onPress={startRecording}
-                style={{ backgroundColor: Colors.yellow }}
-                labelStyle={{ color: Colors.black, fontWeight: "700" }}
-                icon="microphone"
-              >
-                Start Recording
-              </Button>
-            )}
-
-            {isRecording && (
-              <>
-                <View style={styles.recordingIndicator}>
-                  <View style={styles.recordingDot} />
-                  <Text style={styles.recordingText}>Recording...</Text>
-                </View>
+        {!feedback && (
+          <Card style={styles.card}>
+            <Card.Content>
+              {!recordingUri && !isRecording && (
                 <Button
                   mode="contained"
-                  onPress={stopRecording}
-                  style={{ backgroundColor: Colors.yellow, marginTop: 16 }}
-                  labelStyle={{ color: Colors.black, fontWeight: "700" }}
-                  icon="stop"
-                >
-                  Stop Recording
-                </Button>
-              </>
-            )}
-
-            {recordingUri && !feedback && (
-              <View style={{ gap: 12 }}>
-                <Text style={styles.successText}>✓ Recording captured!</Text>
-                <Button
-                  mode="contained"
-                  onPress={playRecording}
-                  disabled={analyzing}
+                  onPress={startRecording}
                   style={{ backgroundColor: Colors.yellow }}
                   labelStyle={{ color: Colors.black, fontWeight: "700" }}
-                  icon="play"
+                  icon="microphone"
                 >
-                  Play Recording
+                  Start Recording
                 </Button>
-                <Button
-                  mode="contained"
-                  onPress={analyzeRecording}
-                  disabled={analyzing}
-                  style={{ backgroundColor: Colors.black }}
-                  labelStyle={{ color: Colors.yellow, fontWeight: "700" }}
-                  icon="brain"
-                >
-                  {analyzing ? "Analyzing..." : "Analyze with AI"}
-                </Button>
-                <Button
-                  mode="outlined"
-                  onPress={recordAgain}
-                  disabled={analyzing}
-                  style={{ borderColor: Colors.yellow }}
-                  labelStyle={{ color: Colors.black }}
-                  icon="refresh"
-                >
-                  Record Again
-                </Button>
-              </View>
-            )}
+              )}
 
-            {analyzing && (
-              <View style={styles.analyzingContainer}>
-                <ActivityIndicator size="large" color={Colors.yellow} />
-                <Text style={styles.analyzingText}>
-                  Analyzing your pronunciation...
-                </Text>
-              </View>
-            )}
-          </Card.Content>
-        </Card>
+              {isRecording && (
+                <>
+                  <View style={styles.recordingIndicator}>
+                    <View style={styles.recordingDot} />
+                    <Text style={styles.recordingText}>Recording...</Text>
+                  </View>
+                  <Button
+                    mode="contained"
+                    onPress={stopRecording}
+                    style={{ backgroundColor: Colors.yellow, marginTop: 16 }}
+                    labelStyle={{ color: Colors.black, fontWeight: "700" }}
+                    icon="stop"
+                  >
+                    Stop Recording
+                  </Button>
+                </>
+              )}
+
+              {recordingUri && (
+                <View style={{ gap: 12 }}>
+                  <Text style={styles.successText}>✓ Recording captured!</Text>
+                  <Button
+                    mode="contained"
+                    onPress={playRecording}
+                    disabled={analyzing}
+                    style={{ backgroundColor: Colors.yellow }}
+                    labelStyle={{ color: Colors.black, fontWeight: "700" }}
+                    icon="play"
+                  >
+                    Play Recording
+                  </Button>
+                  <Button
+                    mode="contained"
+                    onPress={analyzeRecording}
+                    disabled={analyzing}
+                    style={{ backgroundColor: Colors.black }}
+                    labelStyle={{ color: Colors.yellow, fontWeight: "700" }}
+                    icon="brain"
+                  >
+                    {analyzing ? "Analyzing..." : "Analyze with AI"}
+                  </Button>
+                  <Button
+                    mode="outlined"
+                    onPress={recordAgain}
+                    disabled={analyzing}
+                    style={{ borderColor: Colors.yellow }}
+                    labelStyle={{ color: Colors.black }}
+                    icon="refresh"
+                  >
+                    Record Again
+                  </Button>
+                </View>
+              )}
+
+              {analyzing && (
+                <View style={styles.analyzingContainer}>
+                  <ActivityIndicator size="large" color={Colors.yellow} />
+                  <Text style={styles.analyzingText}>
+                    Analyzing your pronunciation...
+                  </Text>
+                </View>
+              )}
+            </Card.Content>
+          </Card>
+        )}
 
         {feedback && (
           <Card style={styles.feedbackCard}>
@@ -243,10 +249,10 @@ export default function AIFeedbackScreen() {
               )}
 
               <Button
-                mode="outlined"
+                mode="contained"
                 onPress={recordAgain}
-                style={{ borderColor: Colors.yellow, marginTop: 16 }}
-                labelStyle={{ color: Colors.black }}
+                style={{ backgroundColor: Colors.yellow, marginTop: 16 }}
+                labelStyle={{ color: Colors.black, fontWeight: "800" }}
                 icon="refresh"
               >
                 Try Another Recording

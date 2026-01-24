@@ -200,6 +200,7 @@ export default function VocabularyScreen() {
               styles.chip,
               item.learned ? styles.chipLearned : styles.chipNotLearned,
             ]}
+            textStyle={{ color: Colors.purple, fontWeight: "700" }}
           >
             {item.learned ? "Learned" : "Mark Learned"}
           </Chip>
@@ -384,8 +385,8 @@ const styles = StyleSheet.create({
   },
   chipNotLearned: {
     backgroundColor: Colors.white,
-    borderWidth: 1.5,
-    borderColor: Colors.cream,
+    borderWidth: 2,
+    borderColor: Colors.purple,
   },
   saveButton: {
     position: "absolute",

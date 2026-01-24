@@ -39,9 +39,15 @@ export default function ProfileScreen() {
     }
     try {
       setLoading(true);
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000); // fail fast after 10s
+
       const res = await fetch(API_ENDPOINTS.PROFILE, {
         headers: { Authorization: `Bearer ${token}` },
+        signal: controller.signal,
       });
+
+      clearTimeout(timeout);
       if (!res.ok) {
         const txt = await res.text();
         throw new Error(txt || "Failed to fetch profile");
@@ -51,7 +57,11 @@ export default function ProfileScreen() {
       setLastFetchTime(Date.now());
     } catch (err: any) {
       console.warn("Profile fetch error", err);
-      Alert.alert("Error", "Unable to load profile information");
+      if (err?.name === "AbortError") {
+        Alert.alert("Network timeout", "Profile took too long to load. Please try again.");
+      } else {
+        Alert.alert("Error", "Unable to load profile information");
+      }
     } finally {
       setLoading(false);
     }

@@ -65,6 +65,8 @@ export default function VideoLessonsScreen() {
           onPress={() =>
             Alert.alert("Save", "Save lesson feature yet to be implemented")
           }
+          style={{ borderColor: Colors.purple, borderWidth: 2 }}
+          labelStyle={{ color: Colors.purple, fontWeight: "700" }}
         >
           Save
         </Button>

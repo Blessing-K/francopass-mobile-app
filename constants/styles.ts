@@ -5,6 +5,7 @@ export const Colors = {
   white: "#FFFFFF",
   cream: "#F5F5DC",
   yellow: "#FFD500",
+  purple: "#8B5CF6", // Vibrant purple
 };
 
 export const commonStyles = StyleSheet.create({

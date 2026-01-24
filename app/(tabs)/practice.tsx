@@ -6,6 +6,7 @@ import {
   Alert,
   Modal,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -23,7 +24,7 @@ export default function PracticeScreen() {
   const [selectedSection, setSelectedSection] = useState<string>("");
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [heardQuestions, setHeardQuestions] = useState<Record<string, boolean>>(
-    {}
+    {},
   );
   const [currentTest, setCurrentTest] = useState<any>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -154,7 +155,7 @@ export default function PracticeScreen() {
         setHeardQuestions((prev) => ({ ...prev, [id]: true }));
         Alert.alert(
           "Audio unavailable",
-          "Text-to-speech is not available (or this language is not installed) on this device/emulator."
+          "Text-to-speech is not available (or this language is not installed) on this device/emulator.",
         );
       },
     });
@@ -243,7 +244,7 @@ export default function PracticeScreen() {
         const correctCount = isSpeakingTest
           ? Math.round(scoreFraction * total)
           : currentTest.questions.filter(
-              (q: any, i: number) => userAnswers[i] === q.correct
+              (q: any, i: number) => userAnswers[i] === q.correct,
             ).length;
         const summary = { correctCount, total, scoreFraction };
         setResultSummary(summary);
@@ -270,7 +271,7 @@ export default function PracticeScreen() {
       if (status !== "granted") {
         Alert.alert(
           "Permission required",
-          "Microphone permission is required to record."
+          "Microphone permission is required to record.",
         );
         return;
       }
@@ -284,7 +285,7 @@ export default function PracticeScreen() {
 
       // Create & start recording
       const { recording } = await Audio.Recording.createAsync(
-        Audio.RecordingOptionsPresets.HIGH_QUALITY
+        Audio.RecordingOptionsPresets.HIGH_QUALITY,
       );
 
       setRecordingObj(recording);
@@ -357,7 +358,7 @@ export default function PracticeScreen() {
         {
           shouldPlay: true,
           volume: 1.0,
-        }
+        },
       );
 
       setPlaybackSound(sound);
@@ -513,10 +514,11 @@ export default function PracticeScreen() {
                   onPress={async () =>
                     speakAudioInApp(
                       question.id,
-                      question.audioText || question.question
+                      question.audioText || question.question,
                     )
                   }
-                  style={{ marginBottom: 8 }}
+                  style={{ marginBottom: 8, borderColor: Colors.purple, borderWidth: 2 }}
+                  labelStyle={{ color: Colors.purple, fontWeight: "700" }}
                 >
                   {playingId === question.id ? "Playing…" : "Écouter"}
                 </Button>
@@ -576,10 +578,10 @@ export default function PracticeScreen() {
                     disabled={!!playbackSound}
                     style={{
                       width: "100%",
-                      borderColor: Colors.yellow,
+                      borderColor: Colors.purple,
                       borderWidth: 2,
                     }}
-                    labelStyle={{ color: Colors.black }}
+                    labelStyle={{ color: Colors.purple, fontWeight: "700" }}
                   >
                     {playbackSound ? "Playing…" : "Play Recording"}
                   </Button>
@@ -608,7 +610,15 @@ export default function PracticeScreen() {
               )}
 
               {aiScore && (
-                <Card style={{ width: "100%", marginTop: 10 }}>
+                <Card
+                  style={{
+                    width: "100%",
+                    marginTop: 10,
+                    backgroundColor: Colors.white,
+                    elevation: 3,
+                    borderRadius: 12,
+                  }}
+                >
                   <Card.Title title="AI Feedback" />
                   <Card.Content>
                     <Text style={{ color: Colors.black }}>
@@ -792,112 +802,122 @@ export default function PracticeScreen() {
   };
 
   return (
-    <SafeAreaView style={commonStyles.container}>
-      {!selectedSection && (
-        <>
-          <Text style={commonStyles.title}>Practice Tests</Text>
-          <Text style={commonStyles.text}>
-            Choose a test section to begin practicing
-          </Text>
-
-          <View style={styles.sectionsContainer}>
-            <Pressable
-              style={styles.sectionCard}
-              onPress={() => setSelectedSection("Listening")}
-            >
-              <View style={styles.sectionIconContainer}>
-                <Text style={styles.sectionIcon}>🎧</Text>
-              </View>
-              <Text style={styles.sectionTitle}>Listening</Text>
-              <Text style={styles.sectionDescription}>
-                Test your comprehension skills
-              </Text>
-            </Pressable>
-
-            <Pressable
-              style={styles.sectionCard}
-              onPress={() => setSelectedSection("Reading")}
-            >
-              <View style={styles.sectionIconContainer}>
-                <Text style={styles.sectionIcon}>📖</Text>
-              </View>
-              <Text style={styles.sectionTitle}>Reading</Text>
-              <Text style={styles.sectionDescription}>
-                Improve your reading skills
-              </Text>
-            </Pressable>
-
-            <Pressable
-              style={styles.sectionCard}
-              onPress={() => setSelectedSection("Speaking")}
-            >
-              <View style={styles.sectionIconContainer}>
-                <Text style={styles.sectionIcon}>🎤</Text>
-              </View>
-              <Text style={styles.sectionTitle}>Speaking</Text>
-              <Text style={styles.sectionDescription}>
-                Practice pronunciation
-              </Text>
-            </Pressable>
-          </View>
-        </>
-      )}
-
-      {selectedSection && !showResults && renderQuestion()}
-      {selectedSection && showResults && renderResults()}
-
-      {/* Celebration / Encouragement modals */}
-      <Modal
-        visible={showCelebration}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setShowCelebration(false)}
+    <SafeAreaView style={[commonStyles.container, { padding: 0 }]}>
+      <ScrollView
+        scrollEnabled={true}
+        contentContainerStyle={{
+          paddingHorizontal: 20,
+          paddingTop: 20,
+          paddingBottom: 40,
+        }}
+        showsVerticalScrollIndicator={true}
       >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>Congratulations! 🎉</Text>
-            <Text style={styles.modalText}>
-              {resultSummary
-                ? `Great job — you scored ${Math.round(
-                    (resultSummary.scoreFraction || 0) * 100
-                  )}% (${resultSummary.correctCount}/${resultSummary.total})`
-                : "Great work!"}
+        {!selectedSection && (
+          <>
+            <Text style={commonStyles.title}>Practice Tests</Text>
+            <Text style={commonStyles.text}>
+              Choose a test section to begin practicing
             </Text>
-            <TouchableOpacity
-              style={styles.modalButton}
-              onPress={() => setShowCelebration(false)}
-            >
-              <Text style={styles.modalButtonText}>Close</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
 
-      <Modal
-        visible={showEncouragement}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setShowEncouragement(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>Good Effort 👍</Text>
-            <Text style={styles.modalText}>
-              {resultSummary
-                ? `You scored ${Math.round(
-                    (resultSummary.scoreFraction || 0) * 100
-                  )}%. Keep practicing — you'll improve!`
-                : "Keep practicing and try again!"}
-            </Text>
-            <TouchableOpacity
-              style={styles.modalButton}
-              onPress={() => setShowEncouragement(false)}
-            >
-              <Text style={styles.modalButtonText}>Close</Text>
-            </TouchableOpacity>
+            <View style={styles.sectionsContainer}>
+              <Pressable
+                style={styles.sectionCard}
+                onPress={() => setSelectedSection("Listening")}
+              >
+                <View style={styles.sectionIconContainer}>
+                  <Text style={styles.sectionIcon}>🎧</Text>
+                </View>
+                <Text style={styles.sectionTitle}>Listening</Text>
+                <Text style={styles.sectionDescription}>
+                  Test your comprehension skills
+                </Text>
+              </Pressable>
+
+              <Pressable
+                style={styles.sectionCard}
+                onPress={() => setSelectedSection("Reading")}
+              >
+                <View style={styles.sectionIconContainer}>
+                  <Text style={styles.sectionIcon}>📖</Text>
+                </View>
+                <Text style={styles.sectionTitle}>Reading</Text>
+                <Text style={styles.sectionDescription}>
+                  Improve your reading skills
+                </Text>
+              </Pressable>
+
+              <Pressable
+                style={styles.sectionCard}
+                onPress={() => setSelectedSection("Speaking")}
+              >
+                <View style={styles.sectionIconContainer}>
+                  <Text style={styles.sectionIcon}>🎤</Text>
+                </View>
+                <Text style={styles.sectionTitle}>Speaking</Text>
+                <Text style={styles.sectionDescription}>
+                  Practice pronunciation
+                </Text>
+              </Pressable>
+            </View>
+          </>
+        )}
+
+        {selectedSection && !showResults && renderQuestion()}
+        {selectedSection && showResults && renderResults()}
+
+        {/* Celebration / Encouragement modals */}
+        <Modal
+          visible={showCelebration}
+          transparent
+          animationType="slide"
+          onRequestClose={() => setShowCelebration(false)}
+        >
+          <View style={styles.modalOverlay}>
+            <View style={styles.modalCard}>
+              <Text style={styles.modalTitle}>Congratulations! 🎉</Text>
+              <Text style={styles.modalText}>
+                {resultSummary
+                  ? `Great job — you scored ${Math.round(
+                      (resultSummary.scoreFraction || 0) * 100,
+                    )}% (${resultSummary.correctCount}/${resultSummary.total})`
+                  : "Great work!"}
+              </Text>
+              <TouchableOpacity
+                style={styles.modalButton}
+                onPress={() => setShowCelebration(false)}
+              >
+                <Text style={styles.modalButtonText}>Close</Text>
+              </TouchableOpacity>
+            </View>
           </View>
-        </View>
-      </Modal>
+        </Modal>
+
+        <Modal
+          visible={showEncouragement}
+          transparent
+          animationType="slide"
+          onRequestClose={() => setShowEncouragement(false)}
+        >
+          <View style={styles.modalOverlay}>
+            <View style={styles.modalCard}>
+              <Text style={styles.modalTitle}>Good Effort 👍</Text>
+              <Text style={styles.modalText}>
+                {resultSummary
+                  ? `You scored ${Math.round(
+                      (resultSummary.scoreFraction || 0) * 100,
+                    )}%. Keep practicing — you'll improve!`
+                  : "Keep practicing and try again!"}
+              </Text>
+              <TouchableOpacity
+                style={styles.modalButton}
+                onPress={() => setShowEncouragement(false)}
+              >
+                <Text style={styles.modalButtonText}>Close</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </Modal>
+      </ScrollView>
     </SafeAreaView>
   );
 }
