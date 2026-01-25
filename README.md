@@ -8,25 +8,30 @@ A cross-platform mobile application for learning French through interactive prac
 
 ## Key Features
 
-**Practice Tests (DELF/TEF-style)**  
--Listening: audio-based multiple choice practice
--Reading: comprehension passages + questions
--Speaking: record responses for evaluation + improvement
+**Practice Tests (DELF/TEF-style)**
+
+- Listening: audio-based multiple choice practice
+- Reading: comprehension passages + questions
+- Speaking: record responses for evaluation + improvement
 
 **Vocabulary Builder**
--Curated vocabulary + custom word additions
--Track learned words and link progress to user profile
+
+- Curated vocabulary + custom word additions
+- Track learned words and link progress to user profile
 
 **Video Lessons**
--Browse lessons by proficiency level (A1–B2)
--Embedded external video links
 
-**AI Feedback System (OpenAI)**  
--Whisper: speech-to-text transcription from user audio
--GPT: feedback generation + scoring (pronunciation/fluency/grammar)
+- Browse lessons by proficiency level (A1–B2)
+- Embedded external video links
 
-**Dashboard & Profile**  
--Real-time stats, CEFR level progression (A1→B2), achievement badges, and learning streaks
+**AI Feedback System (OpenAI)**
+
+- Whisper: speech-to-text transcription from user audio
+- GPT: feedback generation + scoring (pronunciation/fluency/grammar)
+
+**Dashboard & Profile**
+
+- Real-time stats, CEFR level progression (A1→B2), achievement badges, and learning streaks
 
 **Gamification & Progression**
 
