@@ -1,50 +1,92 @@
-# Welcome to your Expo app 👋
+# FrancoPass 🇫🇷
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A cross-platform mobile application for learning French through interactive practice tests, vocabulary building, video lessons, and AI-powered speaking analysis.
 
-## Get started
+**Platform:** iOS & Android | **Built with:** React Native + Expo
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## Key Features
 
-2. Start the app
+**Practice Tests (DELF/TEF-style)**  
+-Listening: audio-based multiple choice practice
+-Reading: comprehension passages + questions
+-Speaking: record responses for evaluation + improvement
 
-   ```bash
-   npx expo start
-   ```
+**Vocabulary Builder**
+-Curated vocabulary + custom word additions
+-Track learned words and link progress to user profile
 
-In the output, you'll find options to open the app in a
+**Video Lessons**
+-Browse lessons by proficiency level (A1–B2)
+-Embedded external video links
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+**AI Feedback System (OpenAI)**  
+-Whisper: speech-to-text transcription from user audio
+-GPT: feedback generation + scoring (pronunciation/fluency/grammar)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+**Dashboard & Profile**  
+-Real-time stats, CEFR level progression (A1→B2), achievement badges, and learning streaks
 
-## Get a fresh project
+**Gamification & Progression**
 
-When you're ready, run:
+FrancoPass drives engagement through a transparent progression system:
 
-```bash
-npm run reset-project
-```
+- **Badges:** Unlock milestones (first practice, streak achievements, high scores ≥80%, vocabulary mastery)
+- **CEFR Levels:** Progress from A1 (beginner) → A2 → B1 → B2 based on cumulative performance
+  - Average test scores + attempt count
+  - Vocabulary words learned
+  - Speaking proficiency (Whisper + GPT-3.5 analysis)
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## Technology Stack
 
-To learn more about developing your project with Expo, look at the following resources:
+### Frontend
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- **Framework:** React Native with Expo
+- **Navigation:** Expo Router (file-based routing)
+- **UI Library:** React Native Paper (Material Design)
+- **State Management:** React Context API + Hooks
+- **Storage:** AsyncStorage (local persistence)
+- **Language:** TypeScript
+- **Build Tool:** Expo EAS Build
+- **Deployment:** EAS Submit (App Store & Google Play)
+- **CI/CD:** Expo CLI
 
-## Join the community
+### Backend
 
-Join our community of developers creating universal apps.
+- **Runtime:** Node.js
+- **Framework:** Express.js
+- **Database:** JSON (development), MongoDB (recommended for production)
+- **Authentication:** JWT (JSON Web Tokens)
+- **Deployed** on Render
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### AI & APIs
+
+- **Speech-to-Text:** OpenAI Whisper API (multilingual transcription)
+- **Text Analysis:** OpenAI GPT-3.5 Turbo (pronunciation & grammar feedback)
+- **Audio Processing:** Expo AV (recording & playback)
+- **Speech Synthesis:** Expo Speech API
+- **Audio Format:** Base64-encoded for API transmission
+
+---
+
+## Future Improvements
+
+-Add OTP-based MFA for mobile version
+-Add offline mode for reading/vocab practice
+-Expand the learning content library with a wider and more diverse range of practice materials, vocabulary sets, and learning resources.
+-Publish as installable app using EAS Build (APK/TestFlight)
+
+---
+
+## 👩🏽‍💻 Author
+
+**Boluwatito (Blessing) Kajopelaye-Ola**  
+Solo full-stack mobile project (2026)
+
+## License & Info
+
+Proprietary — All rights reserved  
+**FrancoPass v1.0.0** | Last Updated: January 2026
