@@ -18,6 +18,8 @@ A cross-platform mobile application for learning French through interactive prac
 **Demo Video**
 Watch a short walkthrough of the app’s main features:
 
+---
+
 ## Key Features
 
 **Practice Tests (DELF/TEF-style)**
