@@ -14,6 +14,8 @@ A cross-platform mobile application for learning French through interactive prac
 2. Scan this QR code:
    - Android: Open the Expo Go app and use the "Scan QR Code" button.
    - iOS: Open your built-in Camera app and scan the code; then tap the "Open in Expo Go" notification.
+  <img width="220" height="226" alt="expo-qr_to_francopass" src="https://github.com/user-attachments/assets/d402b27a-9230-4c3e-b8d5-cc56304ba2e8" />
+
 
 **Demo Video**
 Watch a short walkthrough of the app’s main features:
