@@ -6,6 +6,18 @@ A cross-platform mobile application for learning French through interactive prac
 
 ---
 
+## Demo
+
+**Try FrancoPass on Expo Go**
+
+1. Install Expo Go on your mobile device
+2. Scan this QR code:
+   - Android: Open the Expo Go app and use the "Scan QR Code" button.
+   - iOS: Open your built-in Camera app and scan the code; then tap the "Open in Expo Go" notification.
+
+**Demo Video**
+Watch a short walkthrough of the app’s main features:
+
 ## Key Features
 
 **Practice Tests (DELF/TEF-style)**
@@ -89,7 +101,7 @@ FrancoPass drives engagement through a transparent progression system:
 ## 👩🏽‍💻 Author
 
 **Boluwatito (Blessing) Kajopelaye-Ola**  
-Solo full-stack mobile project (2026)
+Solo full-stack mobile project (2025)
 
 ## License & Info
 
