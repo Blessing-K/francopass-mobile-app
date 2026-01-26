@@ -1,6 +1,6 @@
 # FrancoPass 🇫🇷
 
-A cross-platform mobile application for learning French through interactive practice tests, vocabulary building, video lessons, and AI-powered speaking analysis.
+A cross-platform mobile application for French exam preparation, featuring interactive practice tests, vocabulary building, video lessons, and AI-powered speaking analysis.
 
 **Platform:** iOS & Android | **Built with:** React Native + Expo
 
@@ -19,6 +19,11 @@ A cross-platform mobile application for learning French through interactive prac
 
 **Demo Video**
 Watch a short walkthrough of the app’s main features:
+
+
+https://github.com/user-attachments/assets/35c6c3b1-42b3-4ca2-b5b3-398f23f2a0ac
+
+
 
 ---
 
