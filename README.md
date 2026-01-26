@@ -17,7 +17,7 @@ A cross-platform mobile application for French exam preparation, featuring inter
   <img width="220" height="226" alt="expo-qr_to_francopass" src="https://github.com/user-attachments/assets/d402b27a-9230-4c3e-b8d5-cc56304ba2e8" />
 
 
-**Demo Video**
+**Demo Video (enable audio for the listening and speaking features)**
 Watch a short walkthrough of the app’s main features:
 
 
