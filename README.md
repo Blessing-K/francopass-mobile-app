@@ -102,7 +102,8 @@ FrancoPass drives engagement through a transparent progression system:
 
 - Add OTP-based MFA for mobile version
 - Add offline mode for reading/vocab practice
-- Expand the learning content library with a wider and more diverse range of practice materials, vocabulary sets, and learning resources.
+- Expand the learning content library with a wider and more diverse range of practice materials, vocabulary sets, and learning resources
+- Build a professor portal for certified French tutors to upload video lessons directly to the platform, replacing external YouTube links.
 - Publish as installable app using EAS Build (APK/TestFlight)
 
 ---
