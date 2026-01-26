@@ -100,10 +100,10 @@ FrancoPass drives engagement through a transparent progression system:
 
 ## Future Improvements
 
--Add OTP-based MFA for mobile version
--Add offline mode for reading/vocab practice
--Expand the learning content library with a wider and more diverse range of practice materials, vocabulary sets, and learning resources.
--Publish as installable app using EAS Build (APK/TestFlight)
+- Add OTP-based MFA for mobile version
+- Add offline mode for reading/vocab practice
+- Expand the learning content library with a wider and more diverse range of practice materials, vocabulary sets, and learning resources.
+- Publish as installable app using EAS Build (APK/TestFlight)
 
 ---
 
